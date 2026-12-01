@@ -16,6 +16,7 @@ import zipfile
 
 import book as book_rules
 import marks as marks_rules
+from pdfboxes import set_cropbox_within
 from app_info import APP_NAME, TITLE as APP_TITLE
 
 import pymupdf as fitz
@@ -1591,7 +1592,7 @@ def _place_pdf(target: fitz.Page, p: SourcePage, slot: Slot, s: Settings,
         target.show_pdf_page(box, sources[p.path], p.index,
                              clip=visible, rotate=(-angle) % 360, keep_proportion=True)
     finally:
-        original.set_cropbox(old_crop)
+        set_cropbox_within(original, old_crop)   # CropBox z pliku może wystawać poza MediaBox
         original.set_rotation(original_angle)
 
 

@@ -15,6 +15,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pymupdf as fitz
+from pdfboxes import set_cropbox_within
 
 ZOOM = 2.0  # 144 ppi (piksel ≈ 0,18 mm)
 _cache: dict[tuple, tuple[float, float, float, float]] = {}
@@ -41,7 +42,7 @@ def content_rect(page: fitz.Page, area: fitz.Rect, level: int = 250) -> fitz.Rec
         pix = page.get_pixmap(matrix=fitz.Matrix(ZOOM, ZOOM), clip=area - (origin.x, origin.y, origin.x, origin.y),
                               alpha=False, colorspace=fitz.csGRAY)
     finally:
-        page.set_cropbox(old_crop)
+        set_cropbox_within(page, old_crop)
         page.set_rotation(angle)
     from PIL import Image
     image = Image.frombytes('L', (pix.width, pix.height), pix.samples)
