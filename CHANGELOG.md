@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.6.1
+
+Poprawka w ImpoCraft 0.6.1:
+- **Naprawiony błąd „CropBox not in MediaBox”.** Niektóre PDF-y mają obszar widoczny strony (CropBox) odrobinę
+  większy niż sama strona — czytniki PDF to tolerują, a ImpoCraft przerywał impozycję tym błędem. Teraz takie pliki
+  montują się normalnie (także w „Dodaj spady”, „Skaluj strony” i przy przycinaniu białych marginesów).
+
+Details (English):
 
 - Fix „CropBox not in MediaBox”: PDF files whose CropBox sticks out of the MediaBox (even by 0.0001 pt — some
   exporters write it this way; PDF viewers show the common part) could not be imposed, padded with bleed, scaled
