@@ -17,7 +17,7 @@ def create_tk(factory=tk.Tk, attempts=3):
         try:
             return factory()
         except tk.TclError as exc:
-            transient = 'usable' in str(exc) or "couldn't read file" in str(exc)   # np. auto.tcl, tk.tcl
+            transient = any(k in str(exc) for k in ('usable', "couldn't read file", 'tcl_findLibrary'))   # np. auto.tcl, tk.tcl
             if not transient or attempt == attempts - 1:
                 raise
             time.sleep(0.5)

@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.6.2
+
+Poprawka w ImpoCraft 0.6.2:
+- **Naprawiony błąd „CropBox not in MediaBox” dla kolejnego rodzaju plików** — PDF-ów, w których strona nie zaczyna
+  się od zera (np. eksport z niektórych programów). Takie pliki montują się teraz normalnie; sprawdzone na
+  zgłoszonym pliku z identyfikatorami.
+
+Details (English):
 
 - Fix „CropBox not in MediaBox” also for PDFs whose MediaBox does not start at zero (e.g. [0 8.130016 283.5 404.88]
   — reported file): PyMuPDF's box conversion produced 8.1300159999… < 8.130016, so a CropBox equal to the page was
