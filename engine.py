@@ -1588,7 +1588,7 @@ def _place_pdf(target: fitz.Page, p: SourcePage, slot: Slot, s: Settings,
     old_crop = fitz.Rect(original.cropbox)
     try:
         original.set_rotation(0)
-        original.set_cropbox(media)
+        set_cropbox_within(original, media)
         target.show_pdf_page(box, sources[p.path], p.index,
                              clip=visible, rotate=(-angle) % 360, keep_proportion=True)
     finally:

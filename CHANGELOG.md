@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Fix „CropBox not in MediaBox” also for PDFs whose MediaBox does not start at zero (e.g. [0 8.130016 283.5 404.88]
+  — reported file): PyMuPDF's box conversion produced 8.1300159999… < 8.130016, so a CropBox equal to the page was
+  rejected as sticking out by a rounding error. CropBox is now computed in PDF coordinates, clipped to the MediaBox
+  with a 0.001 pt snap and written directly, both when widening and when restoring it.
+
 ## 0.6.1
 
 Poprawka w ImpoCraft 0.6.1:

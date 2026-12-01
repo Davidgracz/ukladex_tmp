@@ -1,4 +1,5 @@
-"""PDF z CropBox wystającym poza MediaBox (błąd „CropBox not in MediaBox”, zgłoszony przez użytkownika).
+"""Błąd „CropBox not in MediaBox” (zgłoszony przez użytkownika): CropBox wystający poza MediaBox albo MediaBox
+nie od zera (błąd zaokrąglenia w PyMuPDF).
 
 Niektóre programy zapisują CropBox minimalnie większy albo przesunięty względem MediaBox. Czytniki pokazują wtedy
 część wspólną obu ramek; PyMuPDF odmawia ustawienia takiej ramki. Program na chwilę rozszerza CropBox i potem go
@@ -16,6 +17,9 @@ CASES = {
     'o_wlos': ('[0 0 %.6f %.6f]' % (W, H), '[0 0 %.6f %.6f]' % (W + 1e-4, H + 1e-4), None),
     'przesuniety_media': ('[20 30 %f %f]' % (W + 20, H + 30), '[15 25 %f %f]' % (W + 25, H + 35),
                           '[20 30 %f %f]' % (W + 20, H + 30)),
+    # „Bonusowe ID.pdf” (0.6.1 nadal z błędem): MediaBox od y = 8.130016, wszystkie ramki równe MediaBox —
+    # przeliczenie w PyMuPDF daje 8.1300159999… < 8.130016 i ramka równa stronie „wystaje” o zaokrąglenie.
+    'media_od_8_13': ('[0 8.130016 283.5 404.88]', '[0 8.130016 283.5 404.88]', '[0 8.130016 283.5 404.88]'),
 }
 
 
