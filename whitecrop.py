@@ -37,7 +37,7 @@ def content_rect(page: fitz.Page, area: fitz.Rect, level: int = 250) -> fitz.Rec
     media = fitz.Rect(page.mediabox)
     try:
         page.set_rotation(0)
-        page.set_cropbox(fitz.Rect(media.x0, 0, media.x1, media.height))
+        set_cropbox_within(page, fitz.Rect(media.x0, 0, media.x1, media.height))
         origin = page.cropbox.tl  # współrzędne renderu liczą się od lewego górnego rogu CropBox
         pix = page.get_pixmap(matrix=fitz.Matrix(ZOOM, ZOOM), clip=area - (origin.x, origin.y, origin.x, origin.y),
                               alpha=False, colorspace=fitz.csGRAY)

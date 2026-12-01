@@ -218,7 +218,7 @@ def add_bleed(path: str, output: str, bleed_mm, strip_mm, offset_mm, over_page: 
                 old_crop = fitz.Rect(src.cropbox)
                 trim = fitz.Rect(src.trimbox)
                 try:
-                    src.set_cropbox(fitz.Rect(media.x0, 0, media.x1, media.height))
+                    set_cropbox_within(src, fitz.Rect(media.x0, 0, media.x1, media.height))
                     origin = src.cropbox.tl
                     whole = fitz.Rect(l, t, l + media.width, t + media.height)
 
@@ -269,7 +269,7 @@ def scale_pages(path: str, output: str, width: float | None, height: float | Non
                 media = fitz.Rect(src.mediabox)
                 old_crop = fitz.Rect(src.cropbox)
                 try:
-                    src.set_cropbox(fitz.Rect(media.x0, 0, media.x1, media.height))
+                    set_cropbox_within(src, fitz.Rect(media.x0, 0, media.x1, media.height))
                     origin = src.cropbox.tl
                     trim = fitz.Rect(src.trimbox) - (origin.x, origin.y, origin.x, origin.y)
                     bleed = fitz.Rect(src.bleedbox) - (origin.x, origin.y, origin.x, origin.y)
