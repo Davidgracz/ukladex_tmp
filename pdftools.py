@@ -12,6 +12,7 @@ import pymupdf as fitz
 
 from naming import output_name_problem
 import pageops
+from pdfboxes import set_cropbox_within
 
 
 def _open(path: str):
@@ -230,7 +231,7 @@ def add_bleed(path: str, output: str, bleed_mm, strip_mm, offset_mm, over_page: 
                     if not over_page:  # spady pod stroną: strona przykrywa wycinki
                         page.show_pdf_page(whole, doc, number - 1)
                 finally:
-                    src.set_cropbox(old_crop)
+                    set_cropbox_within(src, old_crop)
                 page.set_bleedbox(page.rect)
                 page.set_trimbox(fitz.Rect(trim.x0 - origin.x + l, trim.y0 - origin.y + t,
                                            trim.x1 - origin.x + l, trim.y1 - origin.y + t) & page.rect)
@@ -283,7 +284,7 @@ def scale_pages(path: str, output: str, width: float | None, height: float | Non
                     page.show_pdf_page(fitz.Rect(x0, y0, x0 + new_w, y0 + new_h), doc, number - 1,
                                        keep_proportion=False)
                 finally:
-                    src.set_cropbox(old_crop)
+                    set_cropbox_within(src, old_crop)
 
                 def moved(r):
                     return fitz.Rect(x0 + r.x0 * sx, y0 + r.y0 * sy, x0 + r.x1 * sx, y0 + r.y1 * sy) & page.rect
