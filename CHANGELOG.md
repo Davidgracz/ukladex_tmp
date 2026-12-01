@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Fix „CropBox not in MediaBox”: PDF files whose CropBox sticks out of the MediaBox (even by 0.0001 pt — some
+  exporters write it this way; PDF viewers show the common part) could not be imposed, padded with bleed, scaled
+  or white-trimmed. The CropBox restored after temporarily widening it is now clipped to the MediaBox (new module
+  `pdfboxes.py`); other files are unaffected.
+
 ## 0.6.0
 
 Nowości w ImpoCraft 0.6.0:
